@@ -297,3 +297,36 @@ export class EchoCommandHandler implements CommandHandler {
         return MessageSender.fromMessage(context.SHARE_CONTEXT.botToken, message).sendRichText(msg, 'HTML');
     };
 }
+// --- НАЧАЛО КОДА УДАЛЕНИЯ ---
+export class PurgeCommandHandler implements CommandHandler {
+  command = 'purge';
+  description = 'Удалить сообщения от ответа до команды';
+
+  async execute(ctx: WorkerContext): Promise<void> {
+    const message = ctx.message;
+    if (!message || !ctx.chat) return;
+
+    if (isGroupChat(ctx.chat.type)) {
+      if (!message.reply_to_message) {
+        await ctx.reply('Ответьте этой командой на сообщение, с которого начать удаление.');
+        return;
+      }
+
+      const startId = message.reply_to_message.message_id;
+      const endId = message.message_id;
+      const idsToDelete: number[] = [];
+
+      for (let id = startId; id <= endId; id++) {
+        idsToDelete.push(id);
+        if (idsToDelete.length === 100) break;
+      }
+
+      try {
+        await ctx.api.deleteMessages(ctx.chat.id, idsToDelete);
+      } catch (e) {
+        console.error('Ошибка удаления:', e);
+      }
+    }
+  }
+}
+// --- КОНЕЦ КОДА УДАЛЕНИЯ ---
