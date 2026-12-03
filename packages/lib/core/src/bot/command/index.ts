@@ -20,6 +20,7 @@ import {
     StartCommandHandler,
     SystemCommandHandler,
     VersionCommandHandler,
+    PurgeCommandHandler,
 } from './system';
 
 /**
@@ -70,6 +71,7 @@ const SYSTEM_COMMANDS: CommandHandler[] = [
     new SetEnvCommandHandler(),
     new SetEnvsCommandHandler(),
     new DelEnvCommandHandler(),
+    new PurgeCommandHandler(),
 ];
 
 async function handleSystemCommand(
