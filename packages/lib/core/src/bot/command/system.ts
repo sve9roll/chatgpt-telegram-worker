@@ -297,7 +297,6 @@ export class EchoCommandHandler implements CommandHandler {
         return MessageSender.fromMessage(context.SHARE_CONTEXT.botToken, message).sendRichText(msg, 'HTML');
     };
 }
-// --- НАЧАЛО КОДА УДАЛЕНИЯ ---
 export class PurgeCommandHandler implements CommandHandler {
   command = 'purge';
   description = 'Удалить сообщения от ответа до команды';
@@ -329,4 +328,3 @@ export class PurgeCommandHandler implements CommandHandler {
     }
   }
 }
-// --- КОНЕЦ КОДА УДАЛЕНИЯ ---
